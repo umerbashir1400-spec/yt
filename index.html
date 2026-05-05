@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pure Nature | Organic & Handmade Products</title>
+  <!-- Google Fonts: Playfair Display, Inter, Pacifico -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Remix Icon CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- Custom Tailwind overrides & smooth behaviour -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #F5F3F0;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, h4, .serif-heading {
+      font-family: 'Playfair Display', serif;
+    }
+    .logo-font {
+      font-family: 'Pacifico', cursive;
+    }
+    /* Custom animations */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .fade-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* WhatsApp pulse */
+    @keyframes pulse-gentle {
+      0% { box-shadow: 0 0 0 0 rgba(107, 124, 91, 0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(107, 124, 91, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(107, 124, 91, 0); }
+    }
+    .pulse-wa {
+      animation: pulse-gentle 1.8s infinite;
+    }
+    /* card hover lift */
+    .card-lift {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -12px rgba(0,0,0,0.15);
+    }
+    .img-zoom {
+      overflow: hidden;
+      border-radius: 1rem;
+    }
+    .img-zoom img {
+      transition: transform 0.5s ease;
+    }
+    .img-zoom:hover img {
+      transform: scale(1.05);
+    }
+    /* Rounded corners global */
+    .rounded-card {
+      border-radius: 1.25rem;
+    }
+    button, .btn-transition {
+      transition: all 0.2s ease;
+    }
+    button:active, .btn-scale:active {
+      transform: scale(0.96);
+    }
+    .active-filter {
+      background-color: #6B7C5B !important;
+      color: white !important;
+      border-color: #6B7C5B !important;
+    }
+    /* Modal custom */
+    .modal-bg {
+      background-color: rgba(0,0,0,0.6);
+      backdrop-filter: blur(3px);
+    }
+  </style>
+</head>
+<body class="text-gray-800">
+
+  <!-- Navigation Bar (Sticky) -->
+  <header class="sticky top-0 z-50 bg-[#F5F3F0]/95 backdrop-blur-sm shadow-sm border-b border-[#6B7C5B]/20">
+    <div class="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between flex-wrap gap-3">
+      <!-- Logo Image -->
+      <div class="flex items-center gap-2">
+        <img src="logo.png" alt="Pure Nature Logo" class="h-12 w-auto object-contain" onerror="this.src='https://placehold.co/120x60?text=Logo+Placeholder'">
+      </div>
+      <!-- Nav Links (smooth scroll) -->
+      <div class="hidden md:flex space-x-7 text-gray-700 font-medium">
+        <a href="#home" class="nav-link hover:text-[#6B7C5B] transition relative after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-[#6B7C5B] after:transition-all after:duration-300 pb-1">Home</a>
+        <a href="#about" class="nav-link hover:text-[#6B7C5B] transition relative after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-[#6B7C5B] after:transition-all after:duration-300 pb-1">About</a>
+        <a href="#products" class="nav-link hover:text-[#6B7C5B] transition relative after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-[#6B7C5B] after:transition-all after:duration-300 pb-1">Products</a>
+        <a href="#contact" class="nav-link hover:text-[#6B7C5B] transition relative after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-[#6B7C5B] after:transition-all after:duration-300 pb-1">Contact</a>
+      </div>
+      <!-- WhatsApp Button Right -->
+      <a href="https://wa.me/923001234567" target="_blank" class="flex items-center gap-2 bg-[#6B7C5B] text-white px-5 py-2 rounded-full font-semibold text-sm hover:scale-105 transition-transform pulse-wa shadow-md">
+        <i class="ri-whatsapp-line text-xl"></i> <span>WhatsApp</span>
+      </a>
+      <!-- Mobile menu toggle: simple dropdown -->
+      <div class="md:hidden relative">
+        <button id="mobileMenuBtn" class="text-2xl text-[#6B7C5B]"><i class="ri-menu-line"></i></button>
+        <div id="mobileMenu" class="absolute right-0 top-10 bg-[#F5F3F0] shadow-xl rounded-2xl p-4 w-40 hidden flex-col gap-3 z-50 border border-[#6B7C5B]/20">
+          <a href="#home" class="hover:text-[#6B7C5B]">Home</a>
+          <a href="#about" class="hover:text-[#6B7C5B]">About</a>
+          <a href="#products" class="hover:text-[#6B7C5B]">Products</a>
+          <a href="#contact" class="hover:text-[#6B7C5B]">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative bg-cover bg-center" style="background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('hero.jpg'); background-size: cover;">
+      <div class="text-center text-white px-6 max-w-3xl">
+        <h1 class="text-5xl md:text-7xl font-bold"><span class="font-serif">Pure Nature</span> <span class="text-yellow-400 block md:inline-block">Organic Living</span></h1>
+        <p class="text-lg md:text-xl mt-4 opacity-90">Handmade with love • 100% natural • Sustainable wellness from earth's finest ingredients.</p>
+        <a href="#products" class="inline-block mt-8 bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-3 px-8 rounded-full text-lg transition transform hover:scale-105 shadow-lg">Shop Organic Products →</a>
+      </div>
+    </section>
+
+    <!-- About Our Story Section -->
+    <section id="about" class="py-20 px-5 max-w-7xl mx-auto fade-on-scroll">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-[#6B7C5B] font-semibold tracking-wide">Our Legacy</span>
+          <h2 class="text-4xl md:text-5xl font-serif mt-2 mb-4">Our Story of Natural Wellness</h2>
+          <p class="text-gray-600 mb-4">Born from a passion for pure, chemical-free living, Pure Nature began in a small village kitchen, crafting herbal remedies and organic soaps. Today, we work with local farmers to bring you the finest handmade skincare, oils, and teas — always sustainable, always honest.</p>
+          <p class="text-gray-600 mb-6">Every product tells a story of harmony between nature and wellbeing. Join thousands who’ve embraced a cleaner lifestyle.</p>
+          <div class="flex items-center gap-3 bg-[#6B7C5B]/10 p-4 rounded-2xl w-fit">
+            <i class="ri-leaf-line text-3xl text-[#6B7C5B]"></i>
+            <span class="font-semibold">100% Natural Promise — No toxins, no parabens, cruelty-free.</span>
+          </div>
+        </div>
+        <div class="img-zoom rounded-2xl shadow-xl">
+          <img src="Our Story of Natural Wellness.jpg" alt="Natural Wellness" class="w-full h-auto object-cover rounded-2xl" onerror="this.src='https://placehold.co/600x500?text=Wellness+Image'">
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Pure Nature (4 cards) -->
+    <section class="py-20 bg-white/50 fade-on-scroll">
+      <div class="max-w-7xl mx-auto px-5">
+        <h2 class="text-3xl md:text-4xl font-serif text-center mb-12">Why Choose Pure Nature?</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-[#F5F3F0] p-6 rounded-2xl text-center shadow-md card-lift"><i class="ri-leaf-line text-4xl text-[#6B7C5B] mb-3"></i><h3 class="text-xl font-bold">100% Organic</h3><p class="text-gray-600">Certified organic ingredients from ethical farms.</p></div>
+          <div class="bg-[#F5F3F0] p-6 rounded-2xl text-center shadow-md card-lift"><i class="ri-heart-line text-4xl text-[#6B7C5B] mb-3"></i><h3 class="text-xl font-bold">Handmade with Care</h3><p class="text-gray-600">Small batches, authentic craftsmanship.</p></div>
+          <div class="bg-[#F5F3F0] p-6 rounded-2xl text-center shadow-md card-lift"><i class="ri-shield-check-line text-4xl text-[#6B7C5B] mb-3"></i><h3 class="text-xl font-bold">Cruelty Free</h3><p class="text-gray-600">Never tested on animals, always vegan-friendly.</p></div>
+          <div class="bg-[#F5F3F0] p-6 rounded-2xl text-center shadow-md card-lift"><i class="ri-timer-line text-4xl text-[#6B7C5B] mb-3"></i><h3 class="text-xl font-bold">Fast Shipping</h3><p class="text-gray-600">Eco-friendly packaging & nationwide delivery.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Categories Section + filtering UI -->
+    <section id="products" class="py-20 px-5 fade-on-scroll">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-serif text-center mb-6">Shop by Category</h2>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
+          <!-- Category cards w/ images -->
+          <div class="category-card cursor-pointer rounded-xl overflow-hidden shadow-md hover:scale-105 transition" data-cat="skincare"><img src="Organic Skincare.jpg" class="h-32 w-full object-cover" onerror="this.src='https://placehold.co/400x200?text=Skincare'"><div class="p-2 text-center font-semibold bg-white">Organic Skincare</div></div>
+          <div class="category-card cursor-pointer rounded-xl overflow-hidden shadow-md hover:scale-105 transition" data-cat="oils"><img src="Herbal Oils.jpg" class="h-32 w-full object-cover" onerror="this.src='https://placehold.co/400x200?text=Oils'"><div class="p-2 text-center font-semibold bg-white">Herbal Oils</div></div>
+          <div class="category-card cursor-pointer rounded-xl overflow-hidden shadow-md hover:scale-105 transition" data-cat="soaps"><img src="Natural Soaps.jpg" class="h-32 w-full object-cover" onerror="this.src='https://placehold.co/400x200?text=Soaps'"><div class="p-2 text-center font-semibold bg-white">Natural Soaps</div></div>
+          <div class="category-card cursor-pointer rounded-xl overflow-hidden shadow-md hover:scale-105 transition" data-cat="foods"><img src="Organic Foods.jpg" class="h-32 w-full object-cover" onerror="this.src='https://placehold.co/400x200?text=Foods'"><div class="p-2 text-center font-semibold bg-white">Organic Foods</div></div>
+          <div class="category-card cursor-pointer rounded-xl overflow-hidden shadow-md hover:scale-105 transition" data-cat="teas"><img src="Herbal Teas.jpg" class="h-32 w-full object-cover" onerror="this.src='https://placehold.co/400x200?text=Teas'"><div class="p-2 text-center font-semibold bg-white">Herbal Teas</div></div>
+        </div>
+        <!-- Filter Buttons and Products Grid -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+          <button class="filter-btn px-5 py-2 rounded-full border border-[#6B7C5B] text-[#6B7C5B] font-medium hover:bg-[#6B7C5B] hover:text-white transition" data-filter="all">All Products</button>
+          <button class="filter-btn px-5 py-2 rounded-full border border-[#6B7C5B] text-[#6B7C5B] font-medium" data-filter="skincare">Skincare</button>
+          <button class="filter-btn px-5 py-2 rounded-full border border-[#6B7C5B] text-[#6B7C5B] font-medium" data-filter="oils">Herbal Oils</button>
+          <button class="filter-btn px-5 py-2 rounded-full border border-[#6B7C5B] text-[#6B7C5B] font-medium" data-filter="soaps">Natural Soaps</button>
+          <button class="filter-btn px-5 py-2 rounded-full border border-[#6B7C5B] text-[#6B7C5B] font-medium" data-filter="foods">Organic Foods</button>
+          <button class="filter-btn px-5 py-2 rounded-full border border-[#6B7C5B] text-[#6B7C5B] font-medium" data-filter="teas">Herbal Teas</button>
+        </div>
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- Best Sellers Section -->
+    <section class="py-20 bg-[#e7e3db] fade-on-scroll">
+      <div class="max-w-7xl mx-auto px-5">
+        <h2 class="text-3xl md:text-4xl font-serif text-center mb-4">🌿 Best Sellers</h2>
+        <p class="text-center text-gray-600 mb-12">Customer's all-time favourites</p>
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Best seller 1 -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-lift relative"><span class="absolute top-3 left-3 bg-yellow-500 text-xs font-bold px-3 py-1 rounded-full z-10">⭐ Best Seller</span><img src="Rose Face Cream best seller.jpg" class="w-full h-64 object-cover" onerror="this.src='https://placehold.co/400x400?text=Rose+Cream'"><div class="p-5"><div class="flex text-yellow-400">★★★★★</div><h3 class="text-xl font-bold mt-2">Rose Face Cream</h3><p class="text-gray-500 text-sm">Deep hydration, organic rose extracts</p><p class="font-bold text-[#6B7C5B] text-lg mt-2">PKR 2,500</p><button class="mt-3 w-full border border-[#6B7C5B] text-[#6B7C5B] py-2 rounded-full hover:bg-[#6B7C5B] hover:text-white transition view-details-btn" data-product="Rose Face Cream">View Details</button></div></div>
+          <!-- Best seller 2 -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-lift relative"><span class="absolute top-3 left-3 bg-yellow-500 text-xs font-bold px-3 py-1 rounded-full">⭐ Best Seller</span><img src="Raw Honey best seller.jpg" class="w-full h-64 object-cover" onerror="this.src='https://placehold.co/400x400?text=Raw+Honey'"><div class="p-5"><div class="flex text-yellow-400">★★★★★</div><h3 class="text-xl font-bold mt-2">Raw Honey</h3><p class="text-gray-500 text-sm">Unfiltered, wild forest honey</p><p class="font-bold text-[#6B7C5B] text-lg">PKR 1,800</p><button class="mt-3 w-full border border-[#6B7C5B] text-[#6B7C5B] py-2 rounded-full hover:bg-[#6B7C5B] hover:text-white transition view-details-btn" data-product="Raw Honey">View Details</button></div></div>
+          <!-- Best seller 3 -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-lift relative"><span class="absolute top-3 left-3 bg-yellow-500 text-xs font-bold px-3 py-1 rounded-full">⭐ Best Seller</span><img src="Lavender Oil Best seller.jpg" class="w-full h-64 object-cover" onerror="this.src='https://placehold.co/400x400?text=Lavender+Oil'"><div class="p-5"><div class="flex text-yellow-400">★★★★★</div><h3 class="text-xl font-bold mt-2">Lavender Oil</h3><p class="text-gray-500 text-sm">100% pure, calming aromatherapy</p><p class="font-bold text-[#6B7C5B] text-lg">PKR 2,800</p><button class="mt-3 w-full border border-[#6B7C5B] text-[#6B7C5B] py-2 rounded-full hover:bg-[#6B7C5B] hover:text-white transition view-details-btn" data-product="Lavender Oil">View Details</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Promise Section -->
+    <section class="py-20 max-w-7xl mx-auto px-5 fade-on-scroll">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div><h2 class="text-3xl md:text-4xl font-serif">Our Promise to You</h2><div class="mt-6 space-y-5"><div class="flex gap-4"><i class="ri-shield-star-line text-3xl text-[#6B7C5B]"></i><div><h3 class="font-bold">Ethically Sourced</h3><p class="text-gray-600">Every ingredient is traceable, fair trade & organic.</p></div></div><div class="flex gap-4"><i class="ri-heart-pulse-line text-3xl text-[#6B7C5B]"></i><div><h3 class="font-bold">No Harmful Chemicals</h3><p class="text-gray-600">Zero synthetic fragrances, SLS, parabens.</p></div></div></div></div>
+        <div class="img-zoom rounded-2xl"><img src="Our Promise to You.jpg" class="rounded-2xl shadow-xl w-full" onerror="this.src='https://placehold.co/600x400?text=Promise'"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#6B7C5B] text-white py-10 px-5">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-6">
+      <div><img src="logo.png" class="h-10 mb-3" onerror="this.outerHTML='<span class=text-white>PureNature</span>'"><p class="text-sm opacity-90">Handmade organic skincare, oils, teas & soaps. Pure from nature to you.</p><a href="https://wa.me/923001234567" class="inline-flex items-center gap-2 mt-3 bg-white text-[#6B7C5B] px-4 py-2 rounded-full text-sm font-semibold"><i class="ri-whatsapp-line"></i> WhatsApp Us</a></div>
+      <div><h4 class="font-bold text-lg">Quick Links</h4><ul class="mt-2 space-y-1"><li><a href="#home" class="hover:underline">Home</a></li><li><a href="#about" class="hover:underline">About</a></li><li><a href="#products" class="hover:underline">Products</a></li></ul></div>
+      <div><h4 class="font-bold text-lg">Connect</h4><div class="flex gap-4 mt-2 text-2xl"><i class="ri-facebook-circle-fill hover:scale-110 cursor-pointer"></i><i class="ri-instagram-line hover:scale-110 cursor-pointer"></i><i class="ri-whatsapp-line hover:scale-110 cursor-pointer"></i></div><p class="text-xs mt-4">© 2025 Pure Nature — Organic Living</p></div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal & Checkout Modal (Two separate modals) -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-bg transition-all">
+    <div class="bg-white max-w-3xl w-full mx-4 rounded-2xl overflow-y-auto max-h-[90vh] shadow-2xl"></div>
+  </div>
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-bg">
+    <div class="bg-white max-w-lg w-full mx-4 rounded-2xl p-6 shadow-2xl"></div>
+  </div>
+
+  <script>
+    // product data
+    const products = [
+      { name:"Rose Face Cream", price:2500, rating:5, reviews:24, category:"skincare", img:"Rose Face Cream.jpg", desc:"Rich, nourishing face cream with rosehip oil & shea butter. Restores glow.", ingredients:"Rosehip Oil, Shea Butter, Vitamin E", bestseller:true },
+      { name:"Aloe Vera Gel", price:1800, rating:4, reviews:18, category:"skincare", img:"Aloe Vera Gel.jpg", desc:"Cooling, pure aloe gel for soothing skin and hydration.", ingredients:"Aloe Barbadensis, Vitamin C" },
+      { name:"Neem Toner", price:1500, rating:4, reviews:22, category:"skincare", img:"Neem Toner.jpg", desc:"Balancing neem toner for acne-prone skin.", ingredients:"Neem extract, Rose Water" },
+      { name:"Coconut Moisturizer", price:2200, rating:5, reviews:27, category:"skincare", img:"Coconut Moisturizer.jpg", desc:"Lightweight coconut moisturizer for daily glow.", ingredients:"Coconut Oil, Aloe", },
+      { name:"Lavender Oil", price:2800, rating:5, reviews:35, category:"oils", img:"Lavender Oil Best seller.jpg", desc:"Pure therapeutic lavender oil – relaxation & sleep.", ingredients:"Lavandula Angustifolia" },
+      { name:"Tea Tree Oil", price:3500, rating:4, reviews:19, category:"oils", img:"Eucalyptus Oil.jpg", desc:"Antiseptic tea tree oil for skin issues.", ingredients:"Tea Tree Essential Oil" },
+      { name:"Eucalyptus Oil", price:2600, rating:5, reviews:28, category:"oils", img:"Eucalyptus Oil.jpg", desc:"Refreshing eucalyptus, great for steam inhalation.", ingredients:"Eucalyptus Globulus" },
+      { name:"Rosemary Oil", price:3000, rating:4, reviews:23, category:"oils", img:"Rosemary Oil.jpg", desc:"Stimulating rosemary oil for hair growth.", ingredients:"Rosmarinus Officinalis" },
+      { name:"Jojoba Oil", price:4200, rating:5, reviews:41, category:"oils", img:"Jojoba Oil.jpg", desc:"Hydrating jojoba oil mimics skin's sebum.", ingredients:"Simmondsia Chinensis" },
+      { name:"Oatmeal Soap", price:800, rating:5, reviews:33, category:"soaps", img:"Oatmeal Soap.jpg", desc:"Gentle exfoliating oatmeal soap.", ingredients:"Oatmeal, Olive Oil" },
+      { name:"Charcoal Soap", price:950, rating:4, reviews:26, category:"soaps", img:"Charcoal Soap.jpg", desc:"Detox charcoal bar for deep cleanse.", ingredients:"Activated charcoal, Tea Tree" },
+      { name:"Honey Soap", price:1100, rating:5, reviews:38, category:"soaps", img:"Honey Soap.jpg", desc:"Moisturizing raw honey soap.", ingredients:"Raw Honey, Coconut Oil" },
+      { name:"Raw Honey", price:1800, rating:5, reviews:45, category:"foods", img:"Raw Honey.jpg", desc:"Unpasteurized, raw mountain honey.", ingredients:"Pure Wild Honey" },
+      { name:"Chia Seeds", price:2200, rating:4, reviews:32, category:"foods", img:"Chia Seeds.jpg", desc:"Omega-rich organic chia seeds.", ingredients:"Salvia Hispanica" },
+      { name:"Chamomile Tea", price:1500, rating:5, reviews:39, category:"teas", img:"Chamomile Tea.jpg", desc:"Calming chamomile flowers herbal tea.", ingredients:"Matricaria Chamomilla" }
+    ];
+
+    let currentProduct = null;
+    let currentQuantity = 1;
+    let currentCategoryFilter = "all";
+
+    function renderProductGrid() {
+      const grid = document.getElementById('productsGrid');
+      let filtered = products.filter(p => currentCategoryFilter === "all" ? true : p.category === currentCategoryFilter);
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden card-lift cursor-pointer product-card" data-product='${JSON.stringify(p)}'>
+          <div class="aspect-square img-zoom"><img src="${p.img}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400?text=Product'"></div>
+          <div class="p-4">
+            <div class="flex text-yellow-400 text-sm">${'★'.repeat(p.rating)}${'☆'.repeat(5-p.rating)} <span class="text-gray-400 text-xs ml-1">(${p.reviews})</span></div>
+            <h3 class="font-serif font-bold text-lg mt-1">${p.name}</h3>
+            <p class="text-gray-500 text-sm line-clamp-2">${p.desc.substring(0,60)}...</p>
+            <p class="font-bold text-[#6B7C5B] mt-2">PKR ${p.price.toLocaleString()}</p>
+            <button class="buy-now-btn w-full bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-semibold py-2 rounded-full mt-3 transition">Buy Now</button>
+          </div>
+        </div>
+      `).join('');
+      attachProductCardEvents();
+    }
+
+    function attachProductCardEvents() {
+      document.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('click', (e) => { if(!e.target.classList.contains('buy-now-btn')) openProductModal(JSON.parse(card.dataset.product)); });
+        card.querySelector('.buy-now-btn')?.addEventListener('click', (e) => { e.stopPropagation(); openProductModal(JSON.parse(card.dataset.product)); });
+      });
+      document.querySelectorAll('.view-details-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => { let pname = btn.dataset.product; const prod = products.find(p=>p.name===pname); if(prod) openProductModal(prod); });
+      });
+    }
+
+    function openProductModal(product) {
+      currentProduct = product;
+      currentQuantity = 1;
+      const modalDiv = document.getElementById('productModal');
+      const container = modalDiv.querySelector('.bg-white');
+      container.innerHTML = `
+        <div class="relative p-5 md:p-6"><button class="absolute top-4 right-4 text-2xl closeModalBtn">&times;</button>
+        <div class="grid md:grid-cols-2 gap-6"><img src="${product.img}" class="rounded-xl w-full object-cover aspect-square">
+          <div><h2 class="text-3xl font-serif">${product.name}</h2><div class="flex text-yellow-400 my-2">${'★'.repeat(product.rating)} (${product.reviews} reviews)</div>
+          <p class="text-gray-600">${product.desc}</p><div class="mt-4"><span class="font-bold">Key ingredients:</span> <span>${product.ingredients || "Organic extracts, essential oils"}</span></div>
+          <div class="mt-4 text-2xl font-bold text-[#6B7C5B]">PKR ${product.price.toLocaleString()}</div>
+          <div class="flex items-center gap-4 mt-4"><span>Quantity:</span><div class="flex border rounded-full"><button class="px-4 py-1 qtyDec">-</button><span class="px-4 qtyVal">1</span><button class="px-4 py-1 qtyInc">+</button></div></div>
+          <button id="checkoutFromDetail" class="mt-6 w-full bg-yellow-500 hover:bg-yellow-600 font-bold py-3 rounded-full">Proceed to Checkout</button></div></div></div>
+      `;
+      modalDiv.classList.remove('hidden'); modalDiv.classList.add('flex');
+      const dec = container.querySelector('.qtyDec'), inc = container.querySelector('.qtyInc'), qtySpan = container.querySelector('.qtyVal');
+      dec.onclick = () => { if(currentQuantity>1) currentQuantity--; qtySpan.innerText = currentQuantity; };
+      inc.onclick = () => { currentQuantity++; qtySpan.innerText = currentQuantity; };
+      container.querySelector('#checkoutFromDetail').onclick = () => { modalDiv.classList.add('hidden'); openCheckoutModal(); };
+      container.querySelector('.closeModalBtn').onclick = () => modalDiv.classList.add('hidden');
+    }
+
+    function openCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      const container = modal.querySelector('.bg-white');
+      const total = currentProduct.price * currentQuantity;
+      container.innerHTML = `
+        <h3 class="text-2xl font-serif mb-3">Order Summary</h3><div class="bg-gray-50 p-3 rounded">${currentProduct.name} × ${currentQuantity} = PKR ${total.toLocaleString()}</div>
+        <form id="checkoutForm" class="mt-4 space-y-3"><input type="text" id="fullName" placeholder="Full Name" required class="w-full p-2 border rounded"><input type="tel" id="phone" placeholder="Phone Number" required class="w-full p-2 border rounded"><textarea id="address" placeholder="Delivery Address" required class="w-full p-2 border rounded"></textarea>
+        <button type="submit" class="w-full bg-green-700 hover:bg-green-800 text-white py-3 rounded-full font-bold">Send Order via WhatsApp</button></form><button class="mt-3 text-sm text-gray-500 closeCheckoutBtn">Cancel</button>
+      `;
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      const form = container.querySelector('#checkoutForm');
+      form.onsubmit = (e) => { e.preventDefault(); const name=document.getElementById('fullName').value, phone=document.getElementById('phone').value, addr=document.getElementById('address').value; if(!name||!phone||!addr) { alert("Please fill all fields."); return; } const msg = `Order%20Details%0AProduct%3A%20${currentProduct.name}%0AQuantity%3A%20${currentQuantity}%0ATotal%3A%20PKR%20${(currentProduct.price*currentQuantity).toLocaleString()}%0AName%3A%20${name}%0APhone%3A%20${phone}%0AAddress%3A%20${addr}%0AThank%20you%20Pure%20Nature!`; window.open(`https://wa.me/923001234567?text=${msg}`,'_blank'); modal.classList.add('hidden'); };
+      container.querySelector('.closeCheckoutBtn').onclick = () => modal.classList.add('hidden');
+    }
+
+    // filters & category cards
+    document.querySelectorAll('.filter-btn').forEach(btn => { btn.addEventListener('click',()=>{ document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active-filter','bg-[#6B7C5B]','text-white')); btn.classList.add('active-filter','bg-[#6B7C5B]','text-white'); currentCategoryFilter = btn.dataset.filter; renderProductGrid(); }); });
+    document.querySelectorAll('.category-card').forEach(card=>{ card.addEventListener('click',()=>{ let cat = card.dataset.cat; const filterBtn = Array.from(document.querySelectorAll('.filter-btn')).find(b=>b.dataset.filter===cat); if(filterBtn) filterBtn.click(); else { currentCategoryFilter=cat; renderProductGrid(); } }); });
+    document.getElementById('mobileMenuBtn')?.addEventListener('click',()=>{ document.getElementById('mobileMenu').classList.toggle('hidden'); });
+    window.addEventListener('scroll',()=>{ document.querySelectorAll('.fade-on-scroll').forEach(el=>{ if(el.getBoundingClientRect().top<window.innerHeight-100) el.classList.add('visible'); }); });
+    document.querySelectorAll('.fade-on-scroll').forEach(el=>el.classList.remove('visible'));
+    setTimeout(()=>{ window.dispatchEvent(new Event('scroll')); renderProductGrid(); }, 100);
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{ anchor.addEventListener('click',function(e){ e.preventDefault(); const target=document.querySelector(this.getAttribute('href')); if(target) target.scrollIntoView({behavior:'smooth'}); }); });
+    // activate first filter & set default
+    document.querySelector('.filter-btn[data-filter="all"]').classList.add('active-filter','bg-[#6B7C5B]','text-white');
+  </script>
+</body>
+</html>
